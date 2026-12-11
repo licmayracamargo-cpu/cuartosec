@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Evaluación diagnóstica integral – 4.º de Secundaria</title>
+<style>
+:root{--ink:#1a1a1a;--line:#999}
+*{box-sizing:border-box}
+body{font-family:Arial,Helvetica,sans-serif;color:var(--ink);background:#eef1f5;margin:0;line-height:1.4}
+.page{max-width:900px;margin:0 auto;padding:18px;background:#fff}
+.banner{background:#1F4E79;color:#fff;text-align:center;padding:12px;border-radius:4px}
+.banner h1{margin:0;font-size:22px}.banner p{margin:2px 0 0;font-size:14px}
+.info{display:grid;grid-template-columns:repeat(2,1fr);gap:8px 14px;margin:14px 0}
+.info label{display:flex;flex-direction:column;font-size:12px;font-weight:bold;color:#333}
+.info input{font:inherit;font-weight:normal;border:1px solid var(--line);border-radius:3px;padding:6px;margin-top:2px}
+.instr{font-size:14px;background:#f6f8fb;border-left:4px solid #1F4E79;padding:8px 12px;margin-bottom:6px}
+.toolbar{position:sticky;top:0;z-index:5;display:flex;gap:8px;flex-wrap:wrap;background:#fff;padding:8px 0;border-bottom:1px solid #ddd}
+button{font:inherit;font-size:14px;padding:8px 14px;border:0;border-radius:4px;background:#1F4E79;color:#fff;cursor:pointer}
+button.alt{background:#555}button:hover{filter:brightness(1.15)}
+.subj{margin-top:18px;break-inside:auto}
+.subj h2{display:flex;justify-content:space-between;align-items:center;margin:0;background:var(--c);color:#fff;font-size:15px;padding:7px 10px;text-transform:uppercase;border-radius:3px;break-after:avoid}
+.subj h2 small{font-size:12px;text-transform:none;font-weight:normal}
+.subj ol{margin:8px 0 0;padding-left:26px}
+.subj li{margin-bottom:10px;break-inside:avoid;padding:3px 4px;border-radius:3px}
+.q{margin:0 0 4px;font-size:14px}
+.opts{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:14px}
+.opts label{cursor:pointer}
+input.full{width:100%;max-width:520px;border:0;border-bottom:1px solid #333;padding:4px;font:inherit;font-size:14px;background:transparent}
+input.inl{border:0;border-bottom:1px solid #333;width:120px;font:inherit;font-size:14px;text-align:center;background:transparent}
+li.ok{background:#e8f5e9}li.bad{background:#fdecea}
+.hint{display:block;font-size:12px;color:#b00020;margin-top:2px}
+.final{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:20px}
+.final div{border:1px solid var(--line);background:#fff2cc;padding:10px;text-align:center;font-weight:bold}
+#res{display:none;margin-top:16px}
+#res table{width:100%;border-collapse:collapse;font-size:13px}
+#res th,#res td{border:1px solid var(--line);padding:5px 8px;text-align:left}
+#res th{background:#1F4E79;color:#fff}
+#res .lvl{font-weight:bold;padding:8px;margin-top:8px;border-radius:3px}
+.note{font-size:12px;color:#555;margin-top:10px}
+@media (max-width:600px){.info{grid-template-columns:1fr}}
+@page{size:legal;margin:1.5cm}
+@media print{
+ body{background:#fff}.page{max-width:none;padding:0}.toolbar,.note.noprint{display:none}
+ .subj h2{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ .banner,.final div{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ li.ok,li.bad{background:none}.hint{display:none}
+ .info input{border:0;border-bottom:1px solid #333;border-radius:0}
+}
+</style>
+</head>
+<body>
+<div class="page">
+ <div class="banner"><h1>EVALUACIÓN DIAGNÓSTICA INTEGRAL</h1><p>Cuarto año de Educación Secundaria Comunitaria Productiva</p></div>
+ <div class="toolbar">
+  <button onclick="window.print()">🖨️ Imprimir / Guardar PDF</button>
+  <button class="alt" onclick="calificar()">✔ Calificar</button>
+  <button class="alt" onclick="limpiar()">↺ Borrar respuestas</button>
+ </div>
+ <div class="info">
+  <label>Unidad Educativa<input type="text" name="ue"></label>
+  <label>Gestión<input type="text" name="gestion" value="2026"></label>
+  <label>Nombre y apellidos<input type="text" name="nombre"></label>
+  <label>Fecha<input type="date" name="fecha"></label>
+  <label>Curso / Paralelo<input type="text" name="curso" value="4.º de Secundaria"></label>
+  <label>Docente<input type="text" name="docente"></label>
+  <label>Carnet / Cód. RUDE<input type="text" name="rude"></label>
+  <label>Edad<input type="number" name="edad" min="10" max="30"></label>
+ </div>
+ <p class="instr"><b>Instrucciones:</b> Lee con atención cada pregunta. En las de opción múltiple, marca la letra de la respuesta correcta; en las demás, escribe tu respuesta en el espacio indicado. Cada pregunta vale 1 punto. Total: 68 puntos.</p>
+<section class="subj" style="--c:#1F4E79"><h2><span>Comunicación y Lenguajes: Lengua Castellana</span><small>Puntaje: <b class="sc" id="sc0">____</b> / 6</small></h2><ol>
+<li id="s0q0" data-q><p class="q">En la oración «Llegué temprano y preparé el desayuno», ¿qué tipo de oración es?</p><div class="opts"><label><input type="radio" name="s0q0" value="A"> <b>A)</b> Simple</label><label><input type="radio" name="s0q0" value="B"> <b>B)</b> Compuesta</label><label><input type="radio" name="s0q0" value="C"> <b>C)</b> Interrogativa</label><label><input type="radio" name="s0q0" value="D"> <b>D)</b> Exclamativa</label></div></li>
+<li id="s0q1" data-q><p class="q">Un sinónimo de «efímero» es:</p><div class="opts"><label><input type="radio" name="s0q1" value="A"> <b>A)</b> eterno</label><label><input type="radio" name="s0q1" value="B"> <b>B)</b> pasajero</label><label><input type="radio" name="s0q1" value="C"> <b>C)</b> valioso</label><label><input type="radio" name="s0q1" value="D"> <b>D)</b> antiguo</label></div></li>
+<li id="s0q2" data-q><p class="q">«Tus ojos son dos luceros» es un ejemplo de:</p><div class="opts"><label><input type="radio" name="s0q2" value="A"> <b>A)</b> hipérbole</label><label><input type="radio" name="s0q2" value="B"> <b>B)</b> metáfora</label><label><input type="radio" name="s0q2" value="C"> <b>C)</b> personificación</label><label><input type="radio" name="s0q2" value="D"> <b>D)</b> onomatopeya</label></div></li>
+<li id="s0q3" data-q><p class="q">¿Cuál palabra está correctamente acentuada?</p><div class="opts"><label><input type="radio" name="s0q3" value="A"> <b>A)</b> canción</label><label><input type="radio" name="s0q3" value="B"> <b>B)</b> arbol</label><label><input type="radio" name="s0q3" value="C"> <b>C)</b> lapíz</label><label><input type="radio" name="s0q3" value="D"> <b>D)</b> examén</label></div></li>
+<li id="s0q4" data-q><p class="q">Un texto cuyo propósito es convencer al lector de una idea es:</p><div class="opts"><label><input type="radio" name="s0q4" value="A"> <b>A)</b> narrativo</label><label><input type="radio" name="s0q4" value="B"> <b>B)</b> descriptivo</label><label><input type="radio" name="s0q4" value="C"> <b>C)</b> argumentativo</label><label><input type="radio" name="s0q4" value="D"> <b>D)</b> instructivo</label></div></li>
+<li id="s0q5" data-q><p class="q">Escribe el sujeto: «Los estudiantes de cuarto curso presentaron su proyecto».</p><input type="text" class="full" name="s0q5" aria-label="Respuesta"></li>
+</ol></section>
+<section class="subj" style="--c:#375623"><h2><span>Lengua Extranjera: Inglés</span><small>Puntaje: <b class="sc" id="sc1">____</b> / 6</small></h2><ol>
+<li id="s1q0" data-q><p class="q">Yesterday I ______ to the market.</p><div class="opts"><label><input type="radio" name="s1q0" value="A"> <b>A)</b> go</label><label><input type="radio" name="s1q0" value="B"> <b>B)</b> went</label><label><input type="radio" name="s1q0" value="C"> <b>C)</b> gone</label><label><input type="radio" name="s1q0" value="D"> <b>D)</b> going</label></div></li>
+<li id="s1q1" data-q><p class="q">She ______ already finished her homework.</p><div class="opts"><label><input type="radio" name="s1q1" value="A"> <b>A)</b> have</label><label><input type="radio" name="s1q1" value="B"> <b>B)</b> has</label><label><input type="radio" name="s1q1" value="C"> <b>C)</b> is</label><label><input type="radio" name="s1q1" value="D"> <b>D)</b> did</label></div></li>
+<li id="s1q2" data-q><p class="q">The opposite of «difficult» is:</p><div class="opts"><label><input type="radio" name="s1q2" value="A"> <b>A)</b> easy</label><label><input type="radio" name="s1q2" value="B"> <b>B)</b> hard</label><label><input type="radio" name="s1q2" value="C"> <b>C)</b> tall</label><label><input type="radio" name="s1q2" value="D"> <b>D)</b> slow</label></div></li>
+<li id="s1q3" data-q><p class="q">«Where do you live?» significa:</p><div class="opts"><label><input type="radio" name="s1q3" value="A"> <b>A)</b> ¿Cuándo vives?</label><label><input type="radio" name="s1q3" value="B"> <b>B)</b> ¿Dónde vives?</label><label><input type="radio" name="s1q3" value="C"> <b>C)</b> ¿Quién vive?</label><label><input type="radio" name="s1q3" value="D"> <b>D)</b> ¿Cómo vives?</label></div></li>
+<li id="s1q4" data-q><p class="q">There ______ three books on the table.</p><div class="opts"><label><input type="radio" name="s1q4" value="A"> <b>A)</b> is</label><label><input type="radio" name="s1q4" value="B"> <b>B)</b> am</label><label><input type="radio" name="s1q4" value="C"> <b>C)</b> are</label><label><input type="radio" name="s1q4" value="D"> <b>D)</b> be</label></div></li>
+<li id="s1q5" data-q><p class="q">If it rains tomorrow, I ______ stay at home.</p><div class="opts"><label><input type="radio" name="s1q5" value="A"> <b>A)</b> will</label><label><input type="radio" name="s1q5" value="B"> <b>B)</b> would have</label><label><input type="radio" name="s1q5" value="C"> <b>C)</b> am</label><label><input type="radio" name="s1q5" value="D"> <b>D)</b> did</label></div></li>
+</ol></section>
+<section class="subj" style="--c:#7F3F00"><h2><span>Matemática</span><small>Puntaje: <b class="sc" id="sc2">____</b> / 6</small></h2><ol>
+<li id="s2q0" data-q><p class="q">Resuelve: 3x − 5 = 16. El valor de x es:</p><div class="opts"><label><input type="radio" name="s2q0" value="A"> <b>A)</b> 5</label><label><input type="radio" name="s2q0" value="B"> <b>B)</b> 7</label><label><input type="radio" name="s2q0" value="C"> <b>C)</b> 9</label><label><input type="radio" name="s2q0" value="D"> <b>D)</b> 11</label></div></li>
+<li id="s2q1" data-q><p class="q">Al factorizar x² − 9 se obtiene:</p><div class="opts"><label><input type="radio" name="s2q1" value="A"> <b>A)</b> (x − 3)²</label><label><input type="radio" name="s2q1" value="B"> <b>B)</b> (x − 3)(x + 3)</label><label><input type="radio" name="s2q1" value="C"> <b>C)</b> (x + 9)(x − 1)</label><label><input type="radio" name="s2q1" value="D"> <b>D)</b> x(x − 9)</label></div></li>
+<li id="s2q2" data-q><p class="q">El área de un círculo de radio 5 cm (π = 3,14) es:</p><div class="opts"><label><input type="radio" name="s2q2" value="A"> <b>A)</b> 31,4 cm²</label><label><input type="radio" name="s2q2" value="B"> <b>B)</b> 78,5 cm²</label><label><input type="radio" name="s2q2" value="C"> <b>C)</b> 15,7 cm²</label><label><input type="radio" name="s2q2" value="D"> <b>D)</b> 157 cm²</label></div></li>
+<li id="s2q3" data-q><p class="q">En un triángulo rectángulo con catetos 6 cm y 8 cm, la hipotenusa mide:</p><div class="opts"><label><input type="radio" name="s2q3" value="A"> <b>A)</b> 10 cm</label><label><input type="radio" name="s2q3" value="B"> <b>B)</b> 14 cm</label><label><input type="radio" name="s2q3" value="C"> <b>C)</b> 12 cm</label><label><input type="radio" name="s2q3" value="D"> <b>D)</b> 9 cm</label></div></li>
+<li id="s2q4" data-q><p class="q">En el sistema x + y = 10 ; x − y = 2, el valor de x es:</p><div class="opts"><label><input type="radio" name="s2q4" value="A"> <b>A)</b> 4</label><label><input type="radio" name="s2q4" value="B"> <b>B)</b> 5</label><label><input type="radio" name="s2q4" value="C"> <b>C)</b> 6</label><label><input type="radio" name="s2q4" value="D"> <b>D)</b> 8</label></div></li>
+<li id="s2q5" data-q><p class="q">La media aritmética de 4, 6, 8, 10 y 12 es:</p><div class="opts"><label><input type="radio" name="s2q5" value="A"> <b>A)</b> 6</label><label><input type="radio" name="s2q5" value="B"> <b>B)</b> 7</label><label><input type="radio" name="s2q5" value="C"> <b>C)</b> 9</label><label><input type="radio" name="s2q5" value="D"> <b>D)</b> 8</label></div></li>
+</ol></section>
+<section class="subj" style="--c:#7030A0"><h2><span>Física</span><small>Puntaje: <b class="sc" id="sc3">____</b> / 6</small></h2><ol>
+<li id="s3q0" data-q><p class="q">La unidad de fuerza en el Sistema Internacional es el:</p><div class="opts"><label><input type="radio" name="s3q0" value="A"> <b>A)</b> joule</label><label><input type="radio" name="s3q0" value="B"> <b>B)</b> newton</label><label><input type="radio" name="s3q0" value="C"> <b>C)</b> watt</label><label><input type="radio" name="s3q0" value="D"> <b>D)</b> pascal</label></div></li>
+<li id="s3q1" data-q><p class="q">Un móvil con MRU a 20 m/s durante 5 s recorre:</p><div class="opts"><label><input type="radio" name="s3q1" value="A"> <b>A)</b> 4 m</label><label><input type="radio" name="s3q1" value="B"> <b>B)</b> 25 m</label><label><input type="radio" name="s3q1" value="C"> <b>C)</b> 100 m</label><label><input type="radio" name="s3q1" value="D"> <b>D)</b> 200 m</label></div></li>
+<li id="s3q2" data-q><p class="q">La primera ley de Newton se conoce como ley de:</p><div class="opts"><label><input type="radio" name="s3q2" value="A"> <b>A)</b> acción y reacción</label><label><input type="radio" name="s3q2" value="B"> <b>B)</b> inercia</label><label><input type="radio" name="s3q2" value="C"> <b>C)</b> gravitación</label><label><input type="radio" name="s3q2" value="D"> <b>D)</b> fuerza</label></div></li>
+<li id="s3q3" data-q><p class="q">La energía que tiene un cuerpo por estar en movimiento es:</p><div class="opts"><label><input type="radio" name="s3q3" value="A"> <b>A)</b> potencial</label><label><input type="radio" name="s3q3" value="B"> <b>B)</b> térmica</label><label><input type="radio" name="s3q3" value="C"> <b>C)</b> cinética</label><label><input type="radio" name="s3q3" value="D"> <b>D)</b> química</label></div></li>
+<li id="s3q4" data-q><p class="q">El peso de un cuerpo de 10 kg (g = 10 m/s²) es:</p><div class="opts"><label><input type="radio" name="s3q4" value="A"> <b>A)</b> 1 N</label><label><input type="radio" name="s3q4" value="B"> <b>B)</b> 10 N</label><label><input type="radio" name="s3q4" value="C"> <b>C)</b> 100 N</label><label><input type="radio" name="s3q4" value="D"> <b>D)</b> 1 000 N</label></div></li>
+<li id="s3q5" data-q><p class="q">Ley de Ohm: si I = 2 A y R = 5 Ω, entonces V = <input type="text" class="inl" name="s3q5" aria-label="Respuesta"> voltios.</p></li>
+</ol></section>
+<section class="subj" style="--c:#C55A11"><h2><span>Química</span><small>Puntaje: <b class="sc" id="sc4">____</b> / 6</small></h2><ol>
+<li id="s4q0" data-q><p class="q">El símbolo químico del sodio es:</p><div class="opts"><label><input type="radio" name="s4q0" value="A"> <b>A)</b> S</label><label><input type="radio" name="s4q0" value="B"> <b>B)</b> So</label><label><input type="radio" name="s4q0" value="C"> <b>C)</b> Na</label><label><input type="radio" name="s4q0" value="D"> <b>D)</b> N</label></div></li>
+<li id="s4q1" data-q><p class="q">La partícula subatómica con carga negativa es el:</p><div class="opts"><label><input type="radio" name="s4q1" value="A"> <b>A)</b> protón</label><label><input type="radio" name="s4q1" value="B"> <b>B)</b> neutrón</label><label><input type="radio" name="s4q1" value="C"> <b>C)</b> electrón</label><label><input type="radio" name="s4q1" value="D"> <b>D)</b> núcleo</label></div></li>
+<li id="s4q2" data-q><p class="q">El paso de sólido a líquido se llama:</p><div class="opts"><label><input type="radio" name="s4q2" value="A"> <b>A)</b> vaporización</label><label><input type="radio" name="s4q2" value="B"> <b>B)</b> fusión</label><label><input type="radio" name="s4q2" value="C"> <b>C)</b> condensación</label><label><input type="radio" name="s4q2" value="D"> <b>D)</b> sublimación</label></div></li>
+<li id="s4q3" data-q><p class="q">La fórmula química del agua es:</p><div class="opts"><label><input type="radio" name="s4q3" value="A"> <b>A)</b> CO₂</label><label><input type="radio" name="s4q3" value="B"> <b>B)</b> H₂O</label><label><input type="radio" name="s4q3" value="C"> <b>C)</b> O₂</label><label><input type="radio" name="s4q3" value="D"> <b>D)</b> NaCl</label></div></li>
+<li id="s4q4" data-q><p class="q">Una sustancia con pH menor a 7 es:</p><div class="opts"><label><input type="radio" name="s4q4" value="A"> <b>A)</b> básica</label><label><input type="radio" name="s4q4" value="B"> <b>B)</b> neutra</label><label><input type="radio" name="s4q4" value="C"> <b>C)</b> ácida</label><label><input type="radio" name="s4q4" value="D"> <b>D)</b> salina</label></div></li>
+<li id="s4q5" data-q><p class="q">Los elementos de un mismo grupo de la tabla periódica tienen:</p><div class="opts"><label><input type="radio" name="s4q5" value="A"> <b>A)</b> igual masa</label><label><input type="radio" name="s4q5" value="B"> <b>B)</b> propiedades químicas similares</label><label><input type="radio" name="s4q5" value="C"> <b>C)</b> igual número de protones</label><label><input type="radio" name="s4q5" value="D"> <b>D)</b> igual densidad</label></div></li>
+</ol></section>
+<section class="subj" style="--c:#548235"><h2><span>Biología – Geografía</span><small>Puntaje: <b class="sc" id="sc5">____</b> / 6</small></h2><ol>
+<li id="s5q0" data-q><p class="q">El organelo celular donde se realiza la fotosíntesis es el:</p><div class="opts"><label><input type="radio" name="s5q0" value="A"> <b>A)</b> mitocondria</label><label><input type="radio" name="s5q0" value="B"> <b>B)</b> cloroplasto</label><label><input type="radio" name="s5q0" value="C"> <b>C)</b> ribosoma</label><label><input type="radio" name="s5q0" value="D"> <b>D)</b> núcleo</label></div></li>
+<li id="s5q1" data-q><p class="q">En una cadena alimenticia, los organismos que producen su propio alimento son:</p><div class="opts"><label><input type="radio" name="s5q1" value="A"> <b>A)</b> consumidores</label><label><input type="radio" name="s5q1" value="B"> <b>B)</b> descomponedores</label><label><input type="radio" name="s5q1" value="C"> <b>C)</b> productores</label><label><input type="radio" name="s5q1" value="D"> <b>D)</b> parásitos</label></div></li>
+<li id="s5q2" data-q><p class="q">La molécula que contiene la información genética es el:</p><div class="opts"><label><input type="radio" name="s5q2" value="A"> <b>A)</b> ATP</label><label><input type="radio" name="s5q2" value="B"> <b>B)</b> ADN</label><label><input type="radio" name="s5q2" value="C"> <b>C)</b> glucosa</label><label><input type="radio" name="s5q2" value="D"> <b>D)</b> lípido</label></div></li>
+<li id="s5q3" data-q><p class="q">Sucre, capital constitucional de Bolivia, pertenece al departamento de:</p><div class="opts"><label><input type="radio" name="s5q3" value="A"> <b>A)</b> Potosí</label><label><input type="radio" name="s5q3" value="B"> <b>B)</b> Chuquisaca</label><label><input type="radio" name="s5q3" value="C"> <b>C)</b> Tarija</label><label><input type="radio" name="s5q3" value="D"> <b>D)</b> Cochabamba</label></div></li>
+<li id="s5q4" data-q><p class="q">El lago Titicaca se encuentra en la región del:</p><div class="opts"><label><input type="radio" name="s5q4" value="A"> <b>A)</b> Altiplano</label><label><input type="radio" name="s5q4" value="B"> <b>B)</b> Chaco</label><label><input type="radio" name="s5q4" value="C"> <b>C)</b> Amazonía</label><label><input type="radio" name="s5q4" value="D"> <b>D)</b> Valle</label></div></li>
+<li id="s5q5" data-q><p class="q">¿Con cuántos países limita Bolivia? <input type="text" class="inl" name="s5q5" aria-label="Respuesta"></p></li>
+</ol></section>
+<section class="subj" style="--c:#2E75B6"><h2><span>Ciencias Sociales</span><small>Puntaje: <b class="sc" id="sc6">____</b> / 6</small></h2><ol>
+<li id="s6q0" data-q><p class="q">Bolivia fue fundada como República en el año:</p><div class="opts"><label><input type="radio" name="s6q0" value="A"> <b>A)</b> 1809</label><label><input type="radio" name="s6q0" value="B"> <b>B)</b> 1825</label><label><input type="radio" name="s6q0" value="C"> <b>C)</b> 1879</label><label><input type="radio" name="s6q0" value="D"> <b>D)</b> 1952</label></div></li>
+<li id="s6q1" data-q><p class="q">En la Guerra del Pacífico (1879) Bolivia perdió:</p><div class="opts"><label><input type="radio" name="s6q1" value="A"> <b>A)</b> el Acre</label><label><input type="radio" name="s6q1" value="B"> <b>B)</b> su Litoral</label><label><input type="radio" name="s6q1" value="C"> <b>C)</b> el Chaco</label><label><input type="radio" name="s6q1" value="D"> <b>D)</b> el altiplano</label></div></li>
+<li id="s6q2" data-q><p class="q">La Guerra del Chaco (1932-1935) enfrentó a Bolivia con:</p><div class="opts"><label><input type="radio" name="s6q2" value="A"> <b>A)</b> Perú</label><label><input type="radio" name="s6q2" value="B"> <b>B)</b> Chile</label><label><input type="radio" name="s6q2" value="C"> <b>C)</b> Paraguay</label><label><input type="radio" name="s6q2" value="D"> <b>D)</b> Brasil</label></div></li>
+<li id="s6q3" data-q><p class="q">La Revolución Nacional de 1952 trajo, entre otros cambios:</p><div class="opts"><label><input type="radio" name="s6q3" value="A"> <b>A)</b> la fundación de la República</label><label><input type="radio" name="s6q3" value="B"> <b>B)</b> el voto universal y la nacionalización de las minas</label><label><input type="radio" name="s6q3" value="C"> <b>C)</b> la Guerra del Pacífico</label><label><input type="radio" name="s6q3" value="D"> <b>D)</b> la Constitución de 1826</label></div></li>
+<li id="s6q4" data-q><p class="q">La Constitución Política del Estado Plurinacional fue promulgada en:</p><div class="opts"><label><input type="radio" name="s6q4" value="A"> <b>A)</b> 1967</label><label><input type="radio" name="s6q4" value="B"> <b>B)</b> 2009</label><label><input type="radio" name="s6q4" value="C"> <b>C)</b> 1995</label><label><input type="radio" name="s6q4" value="D"> <b>D)</b> 2020</label></div></li>
+<li id="s6q5" data-q><p class="q">Escribe la capital constitucional de Bolivia: <input type="text" class="inl" name="s6q5" aria-label="Respuesta"></p></li>
+</ol></section>
+<section class="subj" style="--c:#7B3F61"><h2><span>Cosmovisiones, Filosofía y Psicología</span><small>Puntaje: <b class="sc" id="sc7">____</b> / 6</small></h2><ol>
+<li id="s7q0" data-q><p class="q">La palabra «filosofía» significa:</p><div class="opts"><label><input type="radio" name="s7q0" value="A"> <b>A)</b> estudio de la conducta</label><label><input type="radio" name="s7q0" value="B"> <b>B)</b> amor a la sabiduría</label><label><input type="radio" name="s7q0" value="C"> <b>C)</b> ciencia de los astros</label><label><input type="radio" name="s7q0" value="D"> <b>D)</b> arte de hablar</label></div></li>
+<li id="s7q1" data-q><p class="q">La psicología estudia:</p><div class="opts"><label><input type="radio" name="s7q1" value="A"> <b>A)</b> los fósiles</label><label><input type="radio" name="s7q1" value="B"> <b>B)</b> la conducta y los procesos mentales</label><label><input type="radio" name="s7q1" value="C"> <b>C)</b> las estrellas</label><label><input type="radio" name="s7q1" value="D"> <b>D)</b> la economía</label></div></li>
+<li id="s7q2" data-q><p class="q">¿Quién fue el maestro de Platón?</p><div class="opts"><label><input type="radio" name="s7q2" value="A"> <b>A)</b> Aristóteles</label><label><input type="radio" name="s7q2" value="B"> <b>B)</b> Sócrates</label><label><input type="radio" name="s7q2" value="C"> <b>C)</b> Descartes</label><label><input type="radio" name="s7q2" value="D"> <b>D)</b> Kant</label></div></li>
+<li id="s7q3" data-q><p class="q">La rama de la filosofía que estudia el conocimiento es la:</p><div class="opts"><label><input type="radio" name="s7q3" value="A"> <b>A)</b> ética</label><label><input type="radio" name="s7q3" value="B"> <b>B)</b> estética</label><label><input type="radio" name="s7q3" value="C"> <b>C)</b> epistemología</label><label><input type="radio" name="s7q3" value="D"> <b>D)</b> lógica</label></div></li>
+<li id="s7q4" data-q><p class="q">La ética estudia:</p><div class="opts"><label><input type="radio" name="s7q4" value="A"> <b>A)</b> la moral y la conducta correcta</label><label><input type="radio" name="s7q4" value="B"> <b>B)</b> los números</label><label><input type="radio" name="s7q4" value="C"> <b>C)</b> las rocas</label><label><input type="radio" name="s7q4" value="D"> <b>D)</b> el lenguaje</label></div></li>
+<li id="s7q5" data-q><p class="q">En la cosmovisión andina, «Suma Qamaña» significa:</p><div class="opts"><label><input type="radio" name="s7q5" value="A"> <b>A)</b> Vivir bien</label><label><input type="radio" name="s7q5" value="B"> <b>B)</b> tierra fértil</label><label><input type="radio" name="s7q5" value="C"> <b>C)</b> dios sol</label><label><input type="radio" name="s7q5" value="D"> <b>D)</b> trueque</label></div></li>
+</ol></section>
+<section class="subj" style="--c:#BF8F00"><h2><span>Educación en Valores, Espiritualidades y Religiones</span><small>Puntaje: <b class="sc" id="sc8">____</b> / 4</small></h2><ol>
+<li id="s8q0" data-q><p class="q">El valor que consiste en aceptar y respetar las diferencias es:</p><div class="opts"><label><input type="radio" name="s8q0" value="A"> <b>A)</b> intolerancia</label><label><input type="radio" name="s8q0" value="B"> <b>B)</b> respeto</label><label><input type="radio" name="s8q0" value="C"> <b>C)</b> egoísmo</label><label><input type="radio" name="s8q0" value="D"> <b>D)</b> indiferencia</label></div></li>
+<li id="s8q1" data-q><p class="q">Según la Constitución de 2009, el Estado boliviano es:</p><div class="opts"><label><input type="radio" name="s8q1" value="A"> <b>A)</b> confesional</label><label><input type="radio" name="s8q1" value="B"> <b>B)</b> independiente de la religión</label><label><input type="radio" name="s8q1" value="C"> <b>C)</b> teocrático</label><label><input type="radio" name="s8q1" value="D"> <b>D)</b> ateo obligatorio</label></div></li>
+<li id="s8q2" data-q><p class="q">La espiritualidad se relaciona con:</p><div class="opts"><label><input type="radio" name="s8q2" value="A"> <b>A)</b> el comercio</label><label><input type="radio" name="s8q2" value="B"> <b>B)</b> el sentido de la vida y la conexión con lo trascendente</label><label><input type="radio" name="s8q2" value="C"> <b>C)</b> las leyes de tránsito</label><label><input type="radio" name="s8q2" value="D"> <b>D)</b> el deporte</label></div></li>
+<li id="s8q3" data-q><p class="q">Escribe V (verdadero) o F (falso): «Respetar la diversidad religiosa fortalece la convivencia».</p><div class="opts"><label><input type="radio" name="s8q3" value="V"> <b>V</b> Verdadero</label><label><input type="radio" name="s8q3" value="F"> <b>F</b> Falso</label></div></li>
+</ol></section>
+<section class="subj" style="--c:#595959"><h2><span>Técnica Tecnológica General</span><small>Puntaje: <b class="sc" id="sc9">____</b> / 4</small></h2><ol>
+<li id="s9q0" data-q><p class="q">Una medida de seguridad al trabajar en un taller es:</p><div class="opts"><label><input type="radio" name="s9q0" value="A"> <b>A)</b> usar equipo de protección</label><label><input type="radio" name="s9q0" value="B"> <b>B)</b> correr entre las máquinas</label><label><input type="radio" name="s9q0" value="C"> <b>C)</b> ignorar las señales</label><label><input type="radio" name="s9q0" value="D"> <b>D)</b> trabajar sin supervisión</label></div></li>
+<li id="s9q1" data-q><p class="q">Para medir longitudes se usa un:</p><div class="opts"><label><input type="radio" name="s9q1" value="A"> <b>A)</b> martillo</label><label><input type="radio" name="s9q1" value="B"> <b>B)</b> flexómetro</label><label><input type="radio" name="s9q1" value="C"> <b>C)</b> alicate</label><label><input type="radio" name="s9q1" value="D"> <b>D)</b> serrucho</label></div></li>
+<li id="s9q2" data-q><p class="q">Un programa para procesar textos es:</p><div class="opts"><label><input type="radio" name="s9q2" value="A"> <b>A)</b> Excel</label><label><input type="radio" name="s9q2" value="B"> <b>B)</b> Word</label><label><input type="radio" name="s9q2" value="C"> <b>C)</b> Paint</label><label><input type="radio" name="s9q2" value="D"> <b>D)</b> Chrome</label></div></li>
+<li id="s9q3" data-q><p class="q">El teclado y el mouse forman parte del <input type="text" class="inl" name="s9q3" aria-label="Respuesta"> de la computadora (software o hardware).</p></li>
+</ol></section>
+<section class="subj" style="--c:#C00000"><h2><span>Artes Plásticas y Visuales</span><small>Puntaje: <b class="sc" id="sc10">____</b> / 4</small></h2><ol>
+<li id="s10q0" data-q><p class="q">Los colores primarios son:</p><div class="opts"><label><input type="radio" name="s10q0" value="A"> <b>A)</b> rojo, amarillo y azul</label><label><input type="radio" name="s10q0" value="B"> <b>B)</b> verde, naranja y violeta</label><label><input type="radio" name="s10q0" value="C"> <b>C)</b> negro, blanco y gris</label><label><input type="radio" name="s10q0" value="D"> <b>D)</b> rosado, celeste y café</label></div></li>
+<li id="s10q1" data-q><p class="q">La técnica que usa pintura diluida en agua sobre papel es la:</p><div class="opts"><label><input type="radio" name="s10q1" value="A"> <b>A)</b> acuarela</label><label><input type="radio" name="s10q1" value="B"> <b>B)</b> escultura</label><label><input type="radio" name="s10q1" value="C"> <b>C)</b> cerámica</label><label><input type="radio" name="s10q1" value="D"> <b>D)</b> fundición</label></div></li>
+<li id="s10q2" data-q><p class="q">¿Cuál es un artista plástico boliviano?</p><div class="opts"><label><input type="radio" name="s10q2" value="A"> <b>A)</b> Mamani Mamani</label><label><input type="radio" name="s10q2" value="B"> <b>B)</b> Picasso</label><label><input type="radio" name="s10q2" value="C"> <b>C)</b> Dalí</label><label><input type="radio" name="s10q2" value="D"> <b>D)</b> Van Gogh</label></div></li>
+<li id="s10q3" data-q><p class="q">La perspectiva en el dibujo sirve para representar <input type="text" class="inl" name="s10q3" aria-label="Respuesta"> en un plano.</p></li>
+</ol></section>
+<section class="subj" style="--c:#00B0A0"><h2><span>Educación Musical</span><small>Puntaje: <b class="sc" id="sc11">____</b> / 4</small></h2><ol>
+<li id="s11q0" data-q><p class="q">El pentagrama tiene:</p><div class="opts"><label><input type="radio" name="s11q0" value="A"> <b>A)</b> 4 líneas</label><label><input type="radio" name="s11q0" value="B"> <b>B)</b> 5 líneas</label><label><input type="radio" name="s11q0" value="C"> <b>C)</b> 6 líneas</label><label><input type="radio" name="s11q0" value="D"> <b>D)</b> 7 líneas</label></div></li>
+<li id="s11q1" data-q><p class="q">¿Cuál es un instrumento de viento andino?</p><div class="opts"><label><input type="radio" name="s11q1" value="A"> <b>A)</b> zampoña</label><label><input type="radio" name="s11q1" value="B"> <b>B)</b> charango</label><label><input type="radio" name="s11q1" value="C"> <b>C)</b> bombo</label><label><input type="radio" name="s11q1" value="D"> <b>D)</b> violín</label></div></li>
+<li id="s11q2" data-q><p class="q">¿Cuál es una danza folklórica boliviana?</p><div class="opts"><label><input type="radio" name="s11q2" value="A"> <b>A)</b> tango</label><label><input type="radio" name="s11q2" value="B"> <b>B)</b> morenada</label><label><input type="radio" name="s11q2" value="C"> <b>C)</b> samba</label><label><input type="radio" name="s11q2" value="D"> <b>D)</b> flamenco</label></div></li>
+<li id="s11q3" data-q><p class="q">La figura musical que dura 4 tiempos es la:</p><div class="opts"><label><input type="radio" name="s11q3" value="A"> <b>A)</b> negra</label><label><input type="radio" name="s11q3" value="B"> <b>B)</b> blanca</label><label><input type="radio" name="s11q3" value="C"> <b>C)</b> redonda</label><label><input type="radio" name="s11q3" value="D"> <b>D)</b> corchea</label></div></li>
+</ol></section>
+<section class="subj" style="--c:#ED7D31"><h2><span>Educación Física y Deportes</span><small>Puntaje: <b class="sc" id="sc12">____</b> / 4</small></h2><ol>
+<li id="s12q0" data-q><p class="q">El calentamiento antes de hacer deporte sirve para:</p><div class="opts"><label><input type="radio" name="s12q0" value="A"> <b>A)</b> cansarse más rápido</label><label><input type="radio" name="s12q0" value="B"> <b>B)</b> preparar el cuerpo y prevenir lesiones</label><label><input type="radio" name="s12q0" value="C"> <b>C)</b> dormir mejor</label><label><input type="radio" name="s12q0" value="D"> <b>D)</b> ganar peso</label></div></li>
+<li id="s12q1" data-q><p class="q">En voleibol, cada equipo juega en la cancha con:</p><div class="opts"><label><input type="radio" name="s12q1" value="A"> <b>A)</b> 5 jugadores</label><label><input type="radio" name="s12q1" value="B"> <b>B)</b> 6 jugadores</label><label><input type="radio" name="s12q1" value="C"> <b>C)</b> 7 jugadores</label><label><input type="radio" name="s12q1" value="D"> <b>D)</b> 11 jugadores</label></div></li>
+<li id="s12q2" data-q><p class="q">La capacidad de realizar un esfuerzo prolongado se llama:</p><div class="opts"><label><input type="radio" name="s12q2" value="A"> <b>A)</b> fuerza</label><label><input type="radio" name="s12q2" value="B"> <b>B)</b> velocidad</label><label><input type="radio" name="s12q2" value="C"> <b>C)</b> resistencia</label><label><input type="radio" name="s12q2" value="D"> <b>D)</b> flexibilidad</label></div></li>
+<li id="s12q3" data-q><p class="q">Escribe V (verdadero) o F (falso): «El juego limpio implica respetar las reglas, a los compañeros y a los rivales».</p><div class="opts"><label><input type="radio" name="s12q3" value="V"> <b>V</b> Verdadero</label><label><input type="radio" name="s12q3" value="F"> <b>F</b> Falso</label></div></li>
+</ol></section>
+
+ <div class="final"><div>PUNTAJE TOTAL: <span id="tot">______</span> / 68</div><div>NIVEL: <span id="niv">______________</span></div></div>
+ <div id="res"></div>
+ <p class="note noprint">Al presionar «Calificar» se corrigen las preguntas automáticamente. Las respuestas escritas se aceptan si contienen la palabra clave; revísalas manualmente si hay dudas.</p>
+</div>
+<script>
+const NOMBRES=["Comunicación y Lenguajes: Lengua Castellana","Lengua Extranjera: Inglés","Matemática","Física","Química","Biología – Geografía","Ciencias Sociales","Cosmovisiones, Filosofía y Psicología","Educación en Valores, Espiritualidades y Religiones","Técnica Tecnológica General","Artes Plásticas y Visuales","Educación Musical","Educación Física y Deportes"];
+const KEYS=[[{"k":"B"},{"k":"B"},{"k":"B"},{"k":"A"},{"k":"C"},{"k":"fill","kw":["estudiantes"]}],[{"k":"B"},{"k":"B"},{"k":"A"},{"k":"B"},{"k":"C"},{"k":"A"}],[{"k":"B"},{"k":"B"},{"k":"B"},{"k":"A"},{"k":"C"},{"k":"D"}],[{"k":"B"},{"k":"C"},{"k":"B"},{"k":"C"},{"k":"C"},{"k":"fill","kw":["10"]}],[{"k":"C"},{"k":"C"},{"k":"B"},{"k":"B"},{"k":"C"},{"k":"B"}],[{"k":"B"},{"k":"C"},{"k":"B"},{"k":"B"},{"k":"A"},{"k":"fill","kw":["5","cinco"]}],[{"k":"B"},{"k":"B"},{"k":"C"},{"k":"B"},{"k":"B"},{"k":"fill","kw":["sucre"]}],[{"k":"B"},{"k":"B"},{"k":"B"},{"k":"C"},{"k":"A"},{"k":"A"}],[{"k":"B"},{"k":"B"},{"k":"B"},{"k":"V"}],[{"k":"A"},{"k":"B"},{"k":"B"},{"k":"fill","kw":["hardware"]}],[{"k":"A"},{"k":"A"},{"k":"A"},{"k":"fill","kw":["profundidad","tercera dimension","3d"]}],[{"k":"B"},{"k":"A"},{"k":"B"},{"k":"C"}],[{"k":"B"},{"k":"B"},{"k":"C"},{"k":"V"}]];
+const norm=t=>(t||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").trim();
+function nivel(p){return p>=55?["Desarrollo óptimo","#E2EFDA"]:p>=41?["Desarrollo satisfactorio","#FFF2CC"]:p>=28?["Desarrollo aceptable","#FCE4D6"]:["En desarrollo","#F8CBAD"]}
+function calificar(){
+  let total=0,max=0,rows="";
+  KEYS.forEach((sec,i)=>{
+    let pts=0;
+    sec.forEach((k,j)=>{
+      const id="s"+i+"q"+j, li=document.getElementById(id);
+      li.classList.remove("ok","bad");
+      li.querySelectorAll(".hint").forEach(h=>h.remove());
+      let ok=false;
+      if(k.k==="fill"){
+        const v=norm((li.querySelector("input[type=text]")||{}).value);
+        ok=!!v&&k.kw.some(w=>v.includes(norm(w)));
+      } else {
+        const c=li.querySelector("input[type=radio]:checked");
+        ok=!!c&&c.value===k.k;
+      }
+      li.classList.add(ok?"ok":"bad");
+      if(ok)pts++;
+      max++;
+    });
+    total+=pts;
+    document.getElementById("sc"+i).textContent=pts;
+    rows+="<tr><td>"+NOMBRES[i]+"</td><td>"+pts+" / "+sec.length+"</td></tr>";
+  });
+  const [n,col]=nivel(total);
+  document.getElementById("tot").textContent=total;
+  document.getElementById("niv").textContent=n;
+  const r=document.getElementById("res");
+  r.style.display="block";
+  r.innerHTML="<table><tr><th>Asignatura</th><th>Puntaje</th></tr>"+rows+"<tr><th>TOTAL</th><th>"+total+" / "+max+"</th></tr></table><div class='lvl' style='background:"+col+"'>Nivel de desempeño: "+n+"</div>";
+  r.scrollIntoView({behavior:"smooth"});
+}
+function limpiar(){
+  document.querySelectorAll("[data-q] input").forEach(i=>{i.checked=false;if(i.type==="text")i.value=""});
+  document.querySelectorAll("[data-q]").forEach(l=>l.classList.remove("ok","bad"));
+  document.querySelectorAll(".sc").forEach(s=>s.textContent="____");
+  document.getElementById("tot").textContent="______";
+  document.getElementById("niv").textContent="______________";
+  document.getElementById("res").style.display="none";
+}
+</script>
+</body>
+</html>
